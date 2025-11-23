@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head('Admin - Dashboard')"></head>
+<body>
+<div th:replace="fragments :: navbar"></div>
+<h1>Dashboard Administrativa</h1>
+<a th:href="@{/admin/cursos/novo}">Novo Curso</a>
+<form th:action="@{/logout}" method="post" style="display:inline;">
+    <button type="submit">Logout</button>
+</form>
+<table border="1" cellpadding="5" style="margin-top:10px;">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Carga</th>
+        <th>Preço</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="c : ${cursos}">
+        <td th:text="${c.id}">1</td>
+        <td th:text="${c.nome}">Nome</td>
+        <td th:text="${c.cargaHoraria}">0</td>
+        <td th:text="${c.preco}">0.00</td>
+        <td>
+            <a th:href="@{'/admin/cursos/' + ${c.id} + '/editar'}">Editar</a>
+            <form th:action="@{'/admin/cursos/' + ${c.id} + '/remover'}" method="post" style="display:inline;">
+                <button type="submit" onclick="return confirm('Remover curso?')">Remover</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

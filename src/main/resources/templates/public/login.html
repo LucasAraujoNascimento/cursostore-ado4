@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head('Login')"></head>
+<body>
+<div th:replace="fragments :: navbar"></div>
+<h1>Login Administrativo</h1>
+<form method="post" th:action="@{/login}">
+    <label>Usuário: <input type="text" name="username"></label><br>
+    <label>Senha: <input type="password" name="password"></label><br><br>
+    <button type="submit">Entrar</button>
+</form>
+<div th:if="${param.error}">
+    <p style="color:red;">Credenciais inválidas.</p>
+</div>
+<div th:if="${param.logout}">
+    <p>Logout realizado.</p>
+</div>
+</body>
+</html>

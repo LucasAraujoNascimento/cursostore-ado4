@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head('Detalhe do Curso')"></head>
+<body>
+<div th:replace="fragments :: navbar"></div>
+<h1 th:text="${curso.nome}">Curso</h1>
+<p><strong>Descrição:</strong> <span th:text="${curso.descricao}"></span></p>
+<p><strong>Carga Horária:</strong> <span th:text="${curso.cargaHoraria}"></span> horas</p>
+<p><strong>Preço:</strong> R$ <span th:text="${curso.preco}"></span></p>
+<p><strong>Data Criação:</strong> <span th:text="${#temporals.format(curso.dataCriacao, 'dd/MM/yyyy HH:mm')}"></span></p>
+<a th:href="@{/cursos}">Voltar</a>
+</body>
+</html>

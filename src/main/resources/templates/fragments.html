@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Cursos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav th:fragment="navbar">
+    <a th:href="@{/cursos}">Cursos</a>
+    <span> | </span>
+    <a th:href="@{/admin/dashboard}">Admin</a>
+    <span> | </span>
+    <a th:href="@{/login}">Login</a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: head(${acao} + ' Curso')"></head>
+<body>
+<div th:replace="fragments :: navbar"></div>
+<h1 th:text="${acao} + ' Curso'">Curso</h1>
+<form th:action="${acao=='Editar'} ? @{'/admin/cursos/' + ${curso.id} + '/editar'} : @{/admin/cursos}"
+      method="post" th:object="${curso}">
+    <label>Nome:
+        <input type="text" th:field="*{nome}">
+        <span th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></span>
+    </label><br>
+    <label>Descrição:
+        <textarea th:field="*{descricao}" rows="4" cols="40"></textarea>
+        <span th:if="${#fields.hasErrors('descricao')}" th:errors="*{descricao}"></span>
+    </label><br>
+    <label>Carga Horária:
+        <input type="number" th:field="*{cargaHoraria}">
+        <span th:if="${#fields.hasErrors('cargaHoraria')}" th:errors="*{cargaHoraria}"></span>
+    </label><br>
+    <label>Preço:
+        <input type="number" step="0.01" th:field="*{preco}">
+        <span th:if="${#fields.hasErrors('preco')}" th:errors="*{preco}"></span>
+    </label><br><br>
+    <button type="submit" th:text="${acao}"></button>
+    <a th:href="@{/admin/dashboard}">Cancelar</a>
+</form>
+</body>
+</html>
